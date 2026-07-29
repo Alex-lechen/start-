@@ -1,0 +1,32 @@
+/* pages/index/index.wxss —— 题库首页 */
+.header {
+  margin-bottom: 24rpx;
+}
+
+.bank-list {
+  margin-top: 8rpx;
+}
+
+.bank-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.bank-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8rpx;
+}
+
+.bank-meta {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 120rpx 0;
+  font-size: 28rpx;
+}

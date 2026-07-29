@@ -1,0 +1,208 @@
+/* pages/practice/practice.wxss —— 刷题页样式 */
+.practice {
+  min-height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部进度 */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+.prog-text {
+  font-size: 26rpx;
+  color: #666;
+  white-space: nowrap;
+}
+.prog-bar {
+  flex: 1;
+  height: 12rpx;
+  background: #e0e0e0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: #07C160;
+  transition: width 0.3s;
+}
+.sheet-btn {
+  font-size: 26rpx;
+  color: #07C160;
+  white-space: nowrap;
+}
+
+/* 题干 */
+.stem-wrap {
+  margin-bottom: 24rpx;
+}
+.type-tag {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #07C160;
+  border: 1rpx solid #07C160;
+  border-radius: 6rpx;
+  padding: 2rpx 12rpx;
+  margin-bottom: 16rpx;
+}
+.stem-text {
+  font-size: 34rpx;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+.stem-img {
+  width: 100%;
+  border-radius: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 选项 */
+.options {
+  margin-bottom: 24rpx;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  background: #fff;
+}
+.opt-hover {
+  background: #f5f5f5;
+}
+.opt-mark {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+  color: #999;
+  width: 48rpx;
+  text-align: center;
+}
+.opt-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+.opt-selected {
+  border-color: #07C160;
+  background: #f0fbf4;
+}
+.opt-selected .opt-mark {
+  color: #07C160;
+}
+.opt-correct {
+  border-color: #07C160;
+  background: #eafbf0;
+}
+.opt-correct .opt-mark {
+  color: #07C160;
+}
+.opt-wrong {
+  border-color: #f5222d;
+  background: #fdecee;
+}
+.opt-wrong .opt-mark {
+  color: #f5222d;
+}
+
+/* 解析 */
+.analysis {
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+.ana-head {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+.ana-ok { color: #07C160; }
+.ana-no { color: #f5222d; }
+.ana-row {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 底部 */
+.footer {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 24rpx;
+}
+.footer button {
+  flex: 1;
+  font-size: 30rpx;
+}
+
+.state {
+  text-align: center;
+  color: #999;
+  padding: 120rpx 0;
+}
+
+/* 答题卡弹层 */
+.sheet-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+.sheet {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx;
+  z-index: 11;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+.sheet-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.sheet-cell {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+.cell-todo { background: #f0f0f0; color: #999; }
+.cell-ok { background: #eafbf0; color: #07C160; }
+.cell-no { background: #fdecee; color: #f5222d; }
+.cell-cur { box-shadow: inset 0 0 0 4rpx #07C160; }
+
+.sheet-legend {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-top: 24rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.lg-box {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 6rpx;
+}

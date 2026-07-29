@@ -1,0 +1,10 @@
+{
+  "name": "importBank",
+  "version": "1.0.0",
+  "description": "解析 Excel/CSV 题库并写入云数据库",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.21.0",
+    "xlsx": "^0.18.5"
+  }
+}

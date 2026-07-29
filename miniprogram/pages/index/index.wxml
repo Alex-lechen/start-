@@ -1,0 +1,25 @@
+<!-- pages/index/index.wxml —— 题库首页 -->
+<view class="container">
+  <view class="header">
+    <view class="title">我的题库</view>
+    <button class="btn-primary btn-row" bindtap="goImport">+ 导入题库</button>
+  </view>
+
+  <view wx:if="{{banks.length}}" class="bank-list">
+    <view
+      class="card bank-card"
+      wx:for="{{banks}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="goPractice"
+      hover-class="card-hover"
+    >
+      <view class="bank-name">{{item.name}}</view>
+      <view class="bank-meta">{{item.questionCount || 0}} 题{{item.createdAtText ? ' · ' + item.createdAtText : ''}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    还没有题库，点上方「导入题库」开始
+  </view>
+</view>

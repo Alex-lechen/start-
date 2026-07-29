@@ -1,0 +1,22 @@
+<!-- pages/import/import.wxml —— 导入题库 -->
+<view class="container">
+  <view class="card">
+    <view class="field-label">题库名称</view>
+    <input
+      class="field-input"
+      placeholder="例如：科目一模拟题"
+      value="{{bankName}}"
+      bindinput="onNameInput"
+    />
+  </view>
+
+  <view class="card">
+    <view class="field-label">题库文件（Excel / CSV）</view>
+    <view class="file-pick" bindtap="chooseFile" hover-class="file-hover">
+      <text class="{{fileName ? 'file-name' : 'file-placeholder'}}">{{fileName || '点击选择文件（.xlsx / .csv）'}}</text>
+    </view>
+    <view class="tip">列头：题型 | 题干 | 选项A | 选项B | 选项C | 选项D | 正确答案 | 解析 | 图片URL</view>
+  </view>
+
+  <button class="btn-primary btn-row" bindtap="doImport">开始导入</button>
+</view>

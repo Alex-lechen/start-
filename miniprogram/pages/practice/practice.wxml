@@ -1,0 +1,82 @@
+<!-- pages/practice/practice.wxml —— 刷题 -->
+<view class="practice">
+  <!-- 顶部：题号 + 进度条 + 答题卡 -->
+  <view class="topbar">
+    <view class="prog-text">{{cur + 1}} / {{list.length}}</view>
+    <view class="prog-bar">
+      <view class="prog-fill" style="width: {{list.length ? (cur + 1) / list.length * 100 : 0}}%"></view>
+    </view>
+    <view class="sheet-btn" bindtap="toggleSheet">答题卡</view>
+  </view>
+
+  <block wx:if="{{view}}">
+    <!-- 题干 -->
+    <view class="stem-wrap">
+      <view class="type-tag">{{view.typeLabel}}</view>
+      <view class="stem-text">{{view.stem}}</view>
+    </view>
+    <image wx:if="{{view.imageUrl}}" class="stem-img" src="{{view.imageUrl}}" mode="widthFix" />
+
+    <!-- 选项 -->
+    <view class="options">
+      <view
+        class="opt {{item.cls}} {{view.multi ? 'opt-multi' : ''}}"
+        wx:for="{{view.options}}"
+        wx:key="label"
+        data-q="{{cur}}"
+        data-label="{{item.label}}"
+        bindtap="onTapOption"
+        hover-class="opt-hover"
+      >
+        <view class="opt-mark">{{view.multi ? '☐' : '○'}}</view>
+        <view class="opt-text">{{item.label}}. {{item.text}}</view>
+      </view>
+    </view>
+
+    <!-- 多选确认 -->
+    <button
+      wx:if="{{view.multi && !view.answered}}"
+      class="btn-primary btn-row"
+      data-q="{{cur}}"
+      bindtap="onSubmitMulti"
+    >确认作答</button>
+
+    <!-- 解析 -->
+    <view class="analysis" wx:if="{{view.answered}}">
+      <view class="ana-head {{view.correct ? 'ana-ok' : 'ana-no'}}">
+        {{view.correct ? '✓ 回答正确' : '✗ 回答错误'}}
+      </view>
+      <view class="ana-row">正确答案：{{view.correctAns}}</view>
+      <view class="ana-row" wx:if="{{view.analysis}}">解析：{{view.analysis}}</view>
+    </view>
+
+    <!-- 底部 -->
+    <view class="footer">
+      <button bindtap="prev" disabled="{{cur === 0}}">上一题</button>
+      <button bindtap="next" disabled="{{cur === list.length - 1}}">下一题</button>
+    </view>
+  </block>
+
+  <view wx:elif="{{loading}}" class="state">加载中…</view>
+  <view wx:else class="state">该题库没有题目</view>
+</view>
+
+<!-- 答题卡弹层 -->
+<view class="sheet-mask" wx:if="{{showSheet}}" bindtap="toggleSheet"></view>
+<view class="sheet" wx:if="{{showSheet}}">
+  <view class="sheet-title">答题卡</view>
+  <view class="sheet-grid">
+    <view
+      class="sheet-cell {{item.cls}} {{item.i === cur ? 'cell-cur' : ''}}"
+      wx:for="{{sheetCells}}"
+      wx:key="i"
+      data-i="{{item.i}}"
+      bindtap="goSheet"
+    >{{item.i + 1}}</view>
+  </view>
+  <view class="sheet-legend">
+    <view class="lg"><view class="lg-box cell-todo"></view>未答</view>
+    <view class="lg"><view class="lg-box cell-ok"></view>正确</view>
+    <view class="lg"><view class="lg-box cell-no"></view>错误</view>
+  </view>
+</view>
